@@ -19,7 +19,7 @@ class LinkedList:
             new_node.next_node = self.head  # работа с текущей головой
             self.head.prev_node = new_node  # работа с текущей головой
         self.head = new_node
-        return f"Теперь в голове узел с данными {self.head.data}"
+        print(f"Теперь в голове узел с данными {self.head.data}")
 
     def insert_at_tail(self, data):
         new_node = Node(data)
@@ -30,26 +30,25 @@ class LinkedList:
             self.tail.next_node = new_node
             new_node.prev_node = self.tail
         self.tail = new_node
-        return f"Теперь в хвосте узел с данными {self.tail.data}"
+        print(f"Теперь в хвосте узел с данными {self.tail.data}")
 
     def remove_from_head(self):
         removed_node = self.head
         self.head = self.head.next_node
         self.head.prev_node = None
-        return f"Были удалены данные {removed_node.data} из головы списка.\nТеперь голова списка {self.head.data}"
+        print(f"Были удалены данные {removed_node.data} из головы списка.\nТеперь голова списка {self.head.data}")
+        return removed_node.data
 
     def remove_from_tail(self):
         removed_node = self.tail
         self.tail = self.tail.prev_node
         self.tail.next_node = None
-        return f"Были удалены данные {removed_node.data} из хвоста списка.\nТеперь хвост списка {self.tail.data}"
+        print(f"Были удалены данные {removed_node.data} из хвоста списка.\nТеперь хвост списка {self.tail.data}")
+        return removed_node.data
 
     def print_ll_from_head(self):
         current_node = self.head
         while current_node is not None:
             print(current_node.data)
             current_node = current_node.next_node
-        return "Список выведен с начала"
-
-
-
+        print("Список выведен с начала")
