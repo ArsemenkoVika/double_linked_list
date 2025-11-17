@@ -1,3 +1,6 @@
+from itertools import count
+
+
 class Node:
     def __init__(self, data, next_node=None, prev_node=None):
         self.data = data
@@ -52,3 +55,13 @@ class LinkedList:
             print(current_node.data)
             current_node = current_node.next_node
         print("Список выведен с начала")
+
+class MyLinkedList(LinkedList):
+    def len_ll(self):
+        count = 0
+        current = self.head
+        while current:
+            count += 1
+            current = current.nex
+        return count
+
