@@ -72,6 +72,25 @@ class MyLinkedList(LinkedList):
             elements.append(str(current_node.data))
             current_node = current_node.prev
         if elements:
-            print('Список в обратном порядке от хвоста к голове' .join(elements))
+            print('Список в обратном порядке от хвоста к голове: ','' .join(elements))
         else:
             print("Список пуст")
+
+    def insert_at_index(self,index,data):
+        if index < 0:
+            raise IndexError("Индекс не может быть отрицательным")
+        length = self.len_ll()
+        if index == 0:
+            self.insert_at_head(data)
+        elif index > length:
+            raise IndexError("индекс вне допустимого предела списка")
+        else:
+            new_node = Node(data)
+            current = self.head
+            for _ in range(index):
+                current = current.next
+            prev_node = current.prev
+            new_node.next = new_node
+            if prev_node:
+                prev_node.next = new_node
+            print(f"Добавлен элемент {data} по индексу{index}")
