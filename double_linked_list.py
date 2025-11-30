@@ -65,3 +65,13 @@ class MyLinkedList(LinkedList):
             current = current.nex
         return count
 
+    def print_ll_from_tail(self):
+        current_node = self.tail
+        elements = []
+        while current_node is not None:
+            elements.append(str(current_node.data))
+            current_node = current_node.prev
+        if elements:
+            print('Список в обратном порядке от хвоста к голове' .join(elements))
+        else:
+            print("Список пуст")
