@@ -1,4 +1,5 @@
 from itertools import count
+from os import remove
 
 
 class Node:
@@ -94,3 +95,23 @@ class MyLinkedList(LinkedList):
             if prev_node:
                 prev_node.next = new_node
             print(f"Добавлен элемент {data} по индексу{index}")
+    def remove_node_index(self,index):
+        length = self.len_ll()
+        if not self.head or index < 0 or index >= length:
+            raise IndexError("Индекс вне допустимого предела списка")
+        if index == 0:
+            return self.remove_from_head()
+        if index == length -1 :
+            return self.remove_from_tail()
+        current = self.head
+        for _ in range(index):
+            current = current.next
+
+        removed_data = current.data
+        prev_node = current.prev
+        next_node = current.next
+        prev_node.prev = prev_node
+        if next_node:
+            next_node.prev = prev_node
+        print(f'Удален элемент {removed_data} по индексу {index}')
+        return removed_data
