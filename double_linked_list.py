@@ -115,3 +115,29 @@ class MyLinkedList(LinkedList):
             next_node.prev = prev_node
         print(f'Удален элемент {removed_data} по индексу {index}')
         return removed_data
+
+    def remove_node_data(self, data):
+        if not self.head:
+            print("Список пуст")
+            return None
+        if self.head.data == data:
+            return self.remove_from_head()
+        if self.tail and self.tail.data == data and self.head != self.tail:
+            return self.remove_from_tail()
+        current = self.head
+        while current and current.data != data:
+            current = current.next
+        if current:
+            removed_data = current.data
+            prev_node = current.prev
+            next_node = current.next
+
+            if prev_node:
+                prev_node.next = next_node
+            if next_node:
+                next_node.prev = prev_node
+            print(f"Удален первый найденный элемент с данными: {removed_data}")
+            return removed_data
+        else:
+            print(f"Элемент с данными {data} не найден в списке")
+            return None
