@@ -165,3 +165,28 @@ class MyLinkedList(LinkedList):
         else:
             print(f'Поиск элемента {data} с конца')
             return self.contains_from_tail(data)
+
+if __name__ == "__main__":
+    my_list = MyLinkedList()
+    print('добавление элемента по указанному индексу')
+    my_list.insert_at_tail(15)
+    my_list.insert_at_head(5)
+    my_list.insert_at_tail(25)
+    my_list.insert_at_index(0, 1)
+    my_list.insert_at_index(5, 30)
+    my_list.print_ll_from_head()
+
+    print(f' длина списка: {my_list.len_ll()} ')
+
+    print('печать списка в обратном порядке от хвоста к голове')
+    my_list.print_ll_from_tail()
+    print('Проверка содержимого:')
+    print(f'Список содержит 1 с головы? {my_list.contains_from(1, from_head=False)}')
+    print(f'Список содержит 1 с головы? {my_list.contains_from(1)}')
+
+    print(' удаление элемента, по указанному индексу')
+    my_list.remove_node_index(0)
+    my_list.print_ll_from_head()
+    my_list.remove_node_index(5)
+    print(f'Длина списка после удаления по индексу: {my_list.len_ll()}')
+
