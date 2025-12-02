@@ -141,3 +141,27 @@ class MyLinkedList(LinkedList):
         else:
             print(f"Элемент с данными {data} не найден в списке")
             return None
+
+    def contains_from_head(self,data):
+        current = self.head
+        while current:
+            if current.data == data:
+                return True
+            current = current.next
+        return False
+
+    def contains_from_tail(self,data):
+        current = self.tail
+        while current:
+            if current.data == data:
+                return True
+            current = current.prev
+        return False
+
+    def contains_from(self, data , from_head=True):
+        if from_head:
+            print(f"Поиск элемента {data} с головы")
+            return self.contains_from_head(data)
+        else:
+            print(f'Поиск элемента {data} с конца')
+            return self.contains_from_tail(data)
