@@ -58,12 +58,13 @@ class LinkedList:
         print("Список выведен с начала")
 
 class MyLinkedList(LinkedList):
+
     def len_ll(self):
         count = 0
         current = self.head
         while current:
             count += 1
-            current = current.nex
+            current = current.next_node
         return count
 
     def print_ll_from_tail(self):
@@ -71,30 +72,40 @@ class MyLinkedList(LinkedList):
         elements = []
         while current_node is not None:
             elements.append(str(current_node.data))
-            current_node = current_node.prev
+            current_node = current_node.prev_node
         if elements:
-            print('Список в обратном порядке от хвоста к голове: ','' .join(elements))
+            print('Список в обратном порядке от хвоста к голове: ' + ' <-> '.join(elements))
         else:
             print("Список пуст")
 
     def insert_at_index(self,index,data):
+        length = self.len_ll()
         if index < 0:
             raise IndexError("Индекс не может быть отрицательным")
-        length = self.len_ll()
+
         if index == 0:
-            self.insert_at_head(data)
-        elif index > length:
+            super().insert_at_head(data)
+            return
+
+        if index == length:
+            self.insert_at_tail(data)
+            return
+
+        if index > length:
             raise IndexError("индекс вне допустимого предела списка")
-        else:
-            new_node = Node(data)
-            current = self.head
-            for _ in range(index):
-                current = current.next
-            prev_node = current.prev
-            new_node.next = new_node
-            if prev_node:
-                prev_node.next = new_node
-            print(f"Добавлен элемент {data} по индексу{index}")
+
+        new_node = Node(data)
+        current = self.head
+        for _ in range(index):
+            current = current.next_node
+        prev_node = current.prev_node
+        new_node.next_node = current
+        new_node.prev_node = prev_node
+        current.prev_node = new_node
+        if prev_node:
+            prev_node.next_node = new_node
+        print(f"Добавлен элемент {data} по индексу{index}")
+
     def remove_node_index(self,index):
         length = self.len_ll()
         if not self.head or index < 0 or index >= length:
@@ -105,14 +116,15 @@ class MyLinkedList(LinkedList):
             return self.remove_from_tail()
         current = self.head
         for _ in range(index):
-            current = current.next
+            current = current.next_node
 
         removed_data = current.data
-        prev_node = current.prev
-        next_node = current.next
-        prev_node.prev = prev_node
+        prev_node = current.prev_node
+        next_node = current.next_node
+        if prev_node:
+            prev_node.next_node = next_node
         if next_node:
-            next_node.prev = prev_node
+            next_node.prev_node = prev_node
         print(f'Удален элемент {removed_data} по индексу {index}')
         return removed_data
 
@@ -126,16 +138,16 @@ class MyLinkedList(LinkedList):
             return self.remove_from_tail()
         current = self.head
         while current and current.data != data:
-            current = current.next
+            current = current.next_node
         if current:
             removed_data = current.data
-            prev_node = current.prev
-            next_node = current.next
+            prev_node = current.prev_node
+            next_node = current.next_node
 
             if prev_node:
-                prev_node.next = next_node
+                prev_node.next_node = next_node
             if next_node:
-                next_node.prev = prev_node
+                next_node.prev_node = prev_node
             print(f"Удален первый найденный элемент с данными: {removed_data}")
             return removed_data
         else:
@@ -147,7 +159,7 @@ class MyLinkedList(LinkedList):
         while current:
             if current.data == data:
                 return True
-            current = current.next
+            current = current.next_node
         return False
 
     def contains_from_tail(self,data):
@@ -155,7 +167,7 @@ class MyLinkedList(LinkedList):
         while current:
             if current.data == data:
                 return True
-            current = current.prev
+            current = current.prev_node
         return False
 
     def contains_from(self, data , from_head=True):
@@ -173,7 +185,7 @@ if __name__ == "__main__":
     my_list.insert_at_head(5)
     my_list.insert_at_tail(25)
     my_list.insert_at_index(0, 1)
-    my_list.insert_at_index(5, 30)
+    my_list.insert_at_index(4, 30)
     my_list.print_ll_from_head()
 
     print(f' длина списка: {my_list.len_ll()} ')
@@ -187,6 +199,6 @@ if __name__ == "__main__":
     print(' удаление элемента, по указанному индексу')
     my_list.remove_node_index(0)
     my_list.print_ll_from_head()
-    my_list.remove_node_index(5)
+    my_list.remove_node_index(3)
     print(f'Длина списка после удаления по индексу: {my_list.len_ll()}')
 
